@@ -1,0 +1,14 @@
+from isaacsim.core.api.robots import Robot
+import numpy as np
+
+robot = Robot(prim_path="/World/franka", name="franka")
+robot.initialize()
+
+print("DOF names:", robot.dof_names)
+print("Current joint positions:", robot.get_joint_positions())
+
+# Move joint 0 by 0.3 radians from wherever it currently is
+current = robot.get_joint_positions()
+target = current.copy()
+target[0] += 0.3
+robot.set_joint_positions(target)
